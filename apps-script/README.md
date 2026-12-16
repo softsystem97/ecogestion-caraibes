@@ -1,0 +1,6 @@
+# ÉcoGestion – réservation Google Apps Script (pilote FR)
+Le site public conserve son fonctionnement jusqu’à validation de ce module indépendant.
+1. Dans le compte propriétaire ÉcoGestion, créer un projet autonome Google Apps Script. Ajouter Code.gs et le fichier HTML Booking. Régler le fuseau sur America/Guadeloupe.
+2. Exécuter slots pour autoriser l’agenda. Créer un événement test intitulé ECO-LIBRE, disponibilité Libre, pour chaque horaire proposé dans les 28 prochains jours. Les créneaux occupés sont exclus. Les plages de réservation natives Google ne sont pas importées.
+3. Déployer comme application Web exécutée par le propriétaire. Tester en accès restreint avec deux adresses contrôlées. Vérifier autorisations de messagerie, réception des deux liens, déplacement, annulation et libération. Les liens privés donnent accès au ticket. Ne pas les partager. Modifier uniquement via les liens.
+4. Avant ouverture publique, ajouter vérification de l’adresse, limitation des abus, purge des tickets expirés et reprise sur erreur d’envoi. Valider les traductions. Après validation, relier le bouton du site à l’URL /exec du déploiement autorisé. Ne jamais mettre de secret dans GitHub.
