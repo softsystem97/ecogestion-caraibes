@@ -1,6 +1,13 @@
-# ÉcoGestion – réservation Google Apps Script (pilote FR)
-Le site public conserve son fonctionnement jusqu’à validation de ce module indépendant.
-1. Dans le compte propriétaire ÉcoGestion, créer un projet autonome Google Apps Script. Ajouter Code.gs et le fichier HTML Booking. Régler le fuseau sur America/Guadeloupe.
-2. Exécuter slots pour autoriser l’agenda. Créer un événement test intitulé ECO-LIBRE, disponibilité Libre, pour chaque horaire proposé dans les 28 prochains jours. Les créneaux occupés sont exclus. Les plages de réservation natives Google ne sont pas importées.
-3. Déployer comme application Web exécutée par le propriétaire. Tester en accès restreint avec deux adresses contrôlées. Vérifier autorisations de messagerie, réception des deux liens, déplacement, annulation et libération. Les liens privés donnent accès au ticket. Ne pas les partager. Modifier uniquement via les liens.
-4. Avant ouverture publique, ajouter vérification de l’adresse, limitation des abus, purge des tickets expirés et reprise sur erreur d’envoi. Valider les traductions. Après validation, relier le bouton du site à l’URL /exec du déploiement autorisé. Ne jamais mettre de secret dans GitHub.
+# ÉcoGestion – réservation et ticket par e-mail
+
+Le QR imprimé reste inchangé : `https://softsystem97.github.io/softsystem97/ecogestion/` redirige vers le site public. Le site public conserve une demande par e-mail (créneau à valider), sans WhatsApp. Le nouveau module de réservation n'est pas encore relié au bouton public.
+
+## Installation du module
+1. Dans le compte ÉcoGestion, créer un projet autonome Google Apps Script, fuseau `America/Guadeloupe`. Copier uniquement le contenu complet de `Code.gs` dans l'éditeur (formulaire HTML intégré). `Booking.html` est une source lisible du formulaire, non requise au déploiement.
+2. Dans les propriétés du script, définir `PILOT_EMAIL` à une adresse de test contrôlée. `BOOKING_MODE` est `OFF` par défaut. Exécuter `authorizePilot_` depuis l'éditeur pour autoriser l'agenda et l'envoi de courrier et activer le mode `PILOT`.
+3. Dans l'agenda propriétaire, créer un créneau de test dédié sous le titre exact `ECO-LIBRE`, disponibilité **Libre**, en précisant début et fin. Seuls ces créneaux futurs dans les 28 prochains jours sont affichés, sauf chevauchement avec un événement occupé. Aucune plage horaire commerciale n'est inventée.
+4. Déployer l'application Web exécutée par le propriétaire, tester d'abord en accès restreint. Réserver avec l'adresse `PILOT_EMAIL`, vérifier la réception du code puis du ticket final, l'événement privé et l'absence de doublon après un nouvel envoi. Tester la conversion PDF et le scénario en cas d'erreur d'envoi. Le ticket HTML est envoyé même si la conversion PDF échoue. En cas d'envoi incertain, examiner manuellement l'état `mail` dans les propriétés ; aucun renvoi automatique non contrôlé.
+5. Après validation réelle et publication des créneaux de travail, définir `BOOKING_MODE=LIVE`, déployer la version autorisée accessible aux clients, puis relier le bouton du site à son URL `/exec`. Le code de vérification est limité à 5 tentatives et 10 minutes ; envois limités par adresse et au niveau global. Les réservations sont sérialisées et le ticket n'est envoyé qu'après l'enregistrement de l'événement. Ne jamais publier de secrets ou de données clients dans GitHub. Les liens d'annulation et d'administration publics ont été retirés : le client contacte ÉcoGestion si nécessaire.
+
+## État
+Tests locaux sur services Google simulés : vérification email, mode pilote, disponibilité, concurrence logique/anti-doublon, ticket HTML/PDF, échappement des données, destinataire, mode OFF, syntaxe du formulaire. Autorisation Google, disponibilité réelle et livraison du ticket en environnement réel restent à valider avant production.
